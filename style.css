@@ -84,7 +84,7 @@ body[data-mode="dark"][data-theme="gold"] {
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
 body {

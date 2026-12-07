@@ -491,7 +491,6 @@ function init() {
         body.style.width = "";
         html.style.overflow = "";
         window.scrollTo(0, y);
-        window.__umbraPickScrollY = undefined;
       });
     });
     if (document.activeElement && typeof document.activeElement.blur === "function") {
