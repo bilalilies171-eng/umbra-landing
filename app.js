@@ -464,22 +464,23 @@ function init() {
   const onPick = (key, ev) => {
     if (ev && typeof ev.preventDefault === "function") ev.preventDefault();
     if (ev && typeof ev.stopPropagation === "function") ev.stopPropagation();
-    const y = (typeof window.__umbraPickScrollY === "number" ? window.__umbraPickScrollY : (window.scrollY || window.pageYOffset || 0));
-    const root = document.documentElement;
-    const prevBehavior = root.style.scrollBehavior;
-    root.style.scrollBehavior = "auto";
+    const y = window.scrollY || window.pageYOffset || 0;
+    const body = document.body;
+    body.style.position = "fixed";
+    body.style.top = `-${y}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
     applyProduct(key);
-    const restore = () => window.scrollTo(0, y);
-    restore();
     requestAnimationFrame(() => {
-      restore();
       requestAnimationFrame(() => {
-        restore();
-        setTimeout(() => {
-          restore();
-          root.style.scrollBehavior = prevBehavior || "";
-          window.__umbraPickScrollY = undefined;
-        }, 0);
+        body.style.position = "";
+        body.style.top = "";
+        body.style.left = "";
+        body.style.right = "";
+        body.style.width = "";
+        window.scrollTo(0, y);
+        window.__umbraPickScrollY = undefined;
       });
     });
     if (document.activeElement && typeof document.activeElement.blur === "function") {
