@@ -1,4 +1,4 @@
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyHKl_VpJhKmUQHPvKJISv8UwnK9toIwC-XWjN_P30ZqmEF4Nyix3eTY1Vy709SlnSwbA/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzFOh9BAuw3qhMCtwa1FB0haz0tQmNzJrmrVZljzfWz-9JVfgs9lGwp_43XPBToxgVtSg/exec";
 
 const WILAYAS = [
   { code: "01", name: "01 - أدرار (Adrar)", home: 1200, desk: 600 },
