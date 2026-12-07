@@ -415,6 +415,17 @@ async function submitOrder(event) {
     document.getElementById("successMessage").textContent = `شكراً لك ${orderData.name}. طلبك لـ ${orderData.product} (الكمية: ${orderData.quantity}) بقيمة إجمالية ${formatDZD(totalPrice)} تم استلامه. سنتواصل معك على ${orderData.phone}.`;
     document.getElementById("successPanel").classList.add("active");
     document.getElementById("successPanel").setAttribute("aria-hidden", "false");
+
+    if (typeof fbq === "function") {
+      fbq("track", "Purchase", {
+        value: totalPrice,
+        currency: "DZD",
+        content_ids: [product.key],
+        contents: [{ id: product.key, quantity: qty }],
+        content_type: "product",
+        num_items: qty
+      });
+    }
   } catch (error) {
     console.error("Order submit error:", error);
     alert("حدث خطأ أثناء إرسال الطلب. الرجاء المحاولة مرة أخرى أو التواصل عبر واتساب.");
