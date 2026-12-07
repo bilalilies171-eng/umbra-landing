@@ -490,7 +490,8 @@ function init() {
     document.getElementById("successPanel").classList.remove("active");
     document.getElementById("successPanel").setAttribute("aria-hidden", "true");
     clearForm();
-    window.location.hash = "#order";
+    const orderSection = document.getElementById("order");
+    if (orderSection) orderSection.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 }
 
