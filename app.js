@@ -463,33 +463,46 @@ function init() {
   const pickGold = document.getElementById("pickGold");
   const onPick = (key, ev) => {
     if (ev && typeof ev.preventDefault === "function") ev.preventDefault();
+    if (ev && typeof ev.stopPropagation === "function") ev.stopPropagation();
     const y = (typeof window.__umbraPickScrollY === "number" ? window.__umbraPickScrollY : (window.scrollY || window.pageYOffset || 0));
+    const root = document.documentElement;
+    const prevBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
     applyProduct(key);
     const restore = () => window.scrollTo(0, y);
     restore();
     requestAnimationFrame(() => {
       restore();
-      setTimeout(restore, 0);
-      requestAnimationFrame(restore);
+      requestAnimationFrame(() => {
+        restore();
+        setTimeout(() => {
+          restore();
+          root.style.scrollBehavior = prevBehavior || "";
+          window.__umbraPickScrollY = undefined;
+        }, 0);
+      });
     });
-    window.__umbraPickScrollY = undefined;
     if (document.activeElement && typeof document.activeElement.blur === "function") {
       try { document.activeElement.blur(); } catch (_) {}
     }
   };
   if (pickPink) {
-    pickPink.addEventListener("click", (e) => onPick("pink", e));
-    pickPink.addEventListener("touchstart", () => {
-      const y = window.scrollY || window.pageYOffset || 0;
-      window.__umbraPickScrollY = y;
+    pickPink.addEventListener("mousedown", () => {
+      window.__umbraPickScrollY = window.scrollY || window.pageYOffset || 0;
     }, { passive: true });
+    pickPink.addEventListener("touchstart", () => {
+      window.__umbraPickScrollY = window.scrollY || window.pageYOffset || 0;
+    }, { passive: true });
+    pickPink.addEventListener("click", (e) => onPick("pink", e));
   }
   if (pickGold) {
-    pickGold.addEventListener("click", (e) => onPick("gold", e));
-    pickGold.addEventListener("touchstart", () => {
-      const y = window.scrollY || window.pageYOffset || 0;
-      window.__umbraPickScrollY = y;
+    pickGold.addEventListener("mousedown", () => {
+      window.__umbraPickScrollY = window.scrollY || window.pageYOffset || 0;
     }, { passive: true });
+    pickGold.addEventListener("touchstart", () => {
+      window.__umbraPickScrollY = window.scrollY || window.pageYOffset || 0;
+    }, { passive: true });
+    pickGold.addEventListener("click", (e) => onPick("gold", e));
   }
 
   document.getElementById("qtyMinus").addEventListener("click", () => {
