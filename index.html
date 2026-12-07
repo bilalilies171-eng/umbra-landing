@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UMBRA | SKIN1004 Madagascar Centella Mini Kit</title>
+    <meta
+      name="description"
+      content="UMBRA - مجموعات SKIN1004 Madagascar Centella Mini Kit الأصلية في الجزائر. الدفع عند الاستلام. اختر المجموعة المناسبة لبشرتك واطلب الآن."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-theme="pink">
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <img
+            class="brand-logo"
+            src="images/logo.jpg"
+            alt="UMBRA logo"
+            onerror="this.style.display='none';"
+          />
+          <div class="brand-text">
+            <span class="brand-name">UMBRA</span>
+            <span class="brand-tag">SKIN1004 Mini Kit</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span class="badge-cod"><i class="fa-solid fa-truck-fast"></i> الدفع عند الاستلام 🇩🇿</span>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+          <a
+            class="btn-whatsapp-header"
+            href="https://wa.me/message/QRBUD3XVQWQMO1"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <i class="fa-brands fa-whatsapp"></i> استشارة
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero + Product Switcher -->
+      <section class="hero-section" id="hero">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <p class="eyebrow">متجر UMBRA • منتجات كورية أصلية</p>
+            <h1 class="hero-title">
+              مجموعة <span class="hero-title-accent" id="heroProductName">Centella Poremizing</span>
+              لبشرة أنعم وأكثر توازناً
+            </h1>
+            <p class="hero-desc" id="heroProductDesc">
+              للمسام الواسعة والبشرة المختلطة والدهنية. تساعد على شدّ مظهر المسام، توازن الدهون، وتعطي مظهراً ناعماً للبشرة.
+            </p>
+
+            <p class="hero-choose-text"><i class="fa-solid fa-hand-pointer"></i> اختر المجموعة: <strong>الوردية</strong> أو <strong>الذهبية</strong> ثم اضغط "اطلب الآن".</p>
+            <div class="product-switcher" role="tablist" aria-label="اختر المجموعة">
+              <button
+                class="switch-btn active"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                data-product="pink"
+                id="switchPink"
+              >
+                <span class="switch-dot"></span>
+                الوردية (للمسام والدهون)
+              </button>
+              <button
+                class="switch-btn"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-product="gold"
+                id="switchGold"
+              >
+                <span class="switch-dot"></span>
+                الذهبية (للتصبغات والإشراقة)
+              </button>
+            </div>
+
+            <div class="hero-price-row">
+              <div class="price-block">
+                <span class="price-label">السعر</span>
+                <span class="price-value" id="heroPrice">3000 دج</span>
+              </div>
+              <div class="quick-benefits" id="heroBenefits">
+                <span><i class="fa-solid fa-check"></i> روتين كامل</span>
+                <span><i class="fa-solid fa-check"></i> مناسب للبشرة</span>
+                <span><i class="fa-solid fa-check"></i> نتائج ملحوظة</span>
+              </div>
+            </div>
+
+            <a class="btn-primary btn-cta" href="#order">
+              اطلب الآن <i class="fa-solid fa-arrow-left"></i>
+            </a>
+          </div>
+
+          <div class="hero-media">
+            <div class="hero-image-wrap">
+              <img
+                class="hero-main-img"
+                id="heroMainImage"
+                src="images/pink-kit.jpg"
+                alt="SKIN1004 Mini Kit"
+                loading="eager"
+                onerror="this.src='https://placehold.co/600x800/F7F3EE/5C111E?text=UMBRA+Kit';"
+              />
+              <span class="hero-badge" id="heroBadge">4 منتجات</span>
+            </div>
+            <div class="thumbs-row" id="heroThumbs" aria-label="صور المنتج"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Routine / Components -->
+      <section class="section routine-section" id="routine">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">مكونات العلبة</p>
+            <h2 class="section-title" id="routineTitle">محتويات المجموعة الوردية</h2>
+            <p class="section-sub" id="routineSub">روتين من 4 خطوات مصمم للمسام الواسعة والبشرة المختلطة والدهنية.</p>
+          </div>
+          <div class="routine-grid" id="routineGrid">
+            <!-- Filled by app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Order Form -->
+      <section class="section order-section" id="order">
+        <div class="container order-grid">
+          <div class="order-info">
+            <p class="eyebrow">طلب سريع</p>
+            <h2 class="section-title">أكمل طلبك الآن</h2>
+            <p class="order-note">
+              املأ البيانات بدقة. سيتم التواصل معك لتأكيد الطلب قبل الشحن. الدفع عند الاستلام داخل الجزائر.
+            </p>
+            <ul class="order-points">
+              <li><i class="fa-solid fa-box"></i> تغليف آمن</li>
+              <li><i class="fa-solid fa-headset"></i> دعم عبر واتساب</li>
+            </ul>
+          </div>
+
+          <div class="order-card">
+            <form id="orderForm" novalidate>
+              <div class="form-block">
+                <label class="field-label">المنتج المختار</label>
+                <div class="product-pick-row">
+                  <label class="product-pick" for="pickPink">
+                    <input type="radio" name="selectedProduct" id="pickPink" value="pink" checked />
+                    <span>الوردية</span>
+                  </label>
+                  <label class="product-pick" for="pickGold">
+                    <input type="radio" name="selectedProduct" id="pickGold" value="gold" />
+                    <span>الذهبية</span>
+                  </label>
+                </div>
+                <p class="selected-product-name" id="selectedProductName">Centella Poremizing (4 منتجات)</p>
+              </div>
+
+              <div class="form-block">
+                <label class="field-label" for="qty">الكمية</label>
+                <div class="qty-control">
+                  <button type="button" class="qty-btn" id="qtyMinus" aria-label="إنقاص">−</button>
+                  <input type="number" id="qty" name="quantity" min="1" value="1" readonly />
+                  <button type="button" class="qty-btn" id="qtyPlus" aria-label="زيادة">+</button>
+                </div>
+              </div>
+
+              <div class="form-block">
+                <label class="field-label" for="fullName">الاسم الكامل <span class="req">*</span></label>
+                <input class="field-input" type="text" id="fullName" name="fullName" placeholder="اكتب اسمك الكامل" required />
+                <p class="field-error" id="errName"></p>
+              </div>
+
+              <div class="form-block">
+                <label class="field-label" for="phone">رقم الهاتف <span class="req">*</span></label>
+                <input class="field-input" type="tel" id="phone" name="phone" placeholder="مثال: 0555123456" inputmode="numeric" required />
+                <p class="field-hint">يجب أن يكون 10 أرقام ويبدأ بـ 05 أو 06 أو 07</p>
+                <p class="field-error" id="errPhone"></p>
+              </div>
+
+              <div class="form-block">
+                <label class="field-label" for="wilaya">الولاية <span class="req">*</span></label>
+                <select class="field-input" id="wilaya" name="wilaya" required>
+                  <option value="">اختر الولاية</option>
+                </select>
+                <p class="field-error" id="errWilaya"></p>
+              </div>
+
+              <div class="form-block">
+                <label class="field-label">نوع التوصيل <span class="req">*</span></label>
+                <div class="delivery-options">
+                  <label class="delivery-card" for="deliveryHome">
+                    <input type="radio" name="deliveryType" id="deliveryHome" value="home" checked />
+                    <span class="delivery-card-inner">
+                      <span class="delivery-title"><i class="fa-solid fa-house"></i> توصيل للمنزل</span>
+                      <span class="delivery-sub">يصل حتى باب البيت</span>
+                    </span>
+                  </label>
+                  <label class="delivery-card" for="deliveryDesk">
+                    <input type="radio" name="deliveryType" id="deliveryDesk" value="desk" />
+                    <span class="delivery-card-inner">
+                      <span class="delivery-title"><i class="fa-solid fa-store"></i> توصيل للمكتب (Stop Desk)</span>
+                      <span class="delivery-sub">استلام من مكتب التوصيل</span>
+                    </span>
+                  </label>
+                </div>
+                <p class="field-error" id="errDelivery"></p>
+              </div>
+
+              <div class="summary-box" id="summaryBox">
+                <div class="summary-row">
+                  <span>سعر المنتج</span>
+                  <strong id="sumProduct">3000 دج × 1</strong>
+                </div>
+                <div class="summary-row">
+                  <span>سعر التوصيل</span>
+                  <strong id="sumDelivery">—</strong>
+                </div>
+                <div class="summary-row summary-total">
+                  <span>المجموع الإجمالي</span>
+                  <strong id="sumTotal">—</strong>
+                </div>
+              </div>
+
+              <button class="btn-primary btn-submit" type="submit" id="submitBtn">
+                <span class="btn-text">تأكيد الطلب الآن</span>
+                <span class="btn-loader" aria-hidden="true"></span>
+              </button>
+
+              <p class="form-note"><i class="fa-solid fa-lock"></i> بياناتك آمنة ولن تُستخدم إلا لإتمام الطلب.</p>
+            </form>
+
+            <div class="success-panel" id="successPanel" aria-hidden="true">
+              <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+              <h3>تم استلام طلبك بنجاح</h3>
+              <p id="successMessage">سنتواصل معك قريباً لتأكيد الطلب.</p>
+              <button class="btn-secondary" type="button" id="newOrderBtn">طلب جديد</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- WhatsApp Floating -->
+    <a
+      class="whatsapp-float"
+      href="https://wa.me/message/QRBUD3XVQWQMO1"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="استشارة أو استفسار عبر واتساب"
+    >
+      <i class="fa-brands fa-whatsapp"></i>
+      <span>استشارة أو استفسار</span>
+    </a>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="معاينة الصورة">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="إغلاق">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <img class="lightbox-img" id="lightboxImg" src="" alt="معاينة المنتج" />
+    </div>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© <span id="yearNow"></span> UMBRA. جميع الحقوق محفوظة.</p>
+        <a href="https://wa.me/message/QRBUD3XVQWQMO1" target="_blank" rel="noopener noreferrer">تواصل معنا على واتساب</a>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
