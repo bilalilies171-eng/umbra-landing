@@ -459,11 +459,19 @@ function init() {
 
   document.querySelectorAll('input[name="selectedProduct"]').forEach((radio) => {
     radio.addEventListener("change", (e) => {
-      const y = window.scrollY;
+      const y = window.scrollY || window.pageYOffset || 0;
       applyProduct(e.target.value);
+      const restore = () => {
+        window.scrollTo(0, y);
+      };
+      restore();
       requestAnimationFrame(() => {
-        window.scrollTo({ top: y, left: 0, behavior: "auto" });
+        restore();
+        requestAnimationFrame(restore);
       });
+      if (document.activeElement && typeof document.activeElement.blur === "function") {
+        document.activeElement.blur();
+      }
     });
   });
 
