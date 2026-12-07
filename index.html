@@ -176,15 +176,15 @@
             <form id="orderForm" novalidate>
               <div class="form-block">
                 <label class="field-label">المنتج المختار</label>
-                <div class="product-pick-row">
-                  <label class="product-pick" for="pickPink">
-                    <input type="radio" name="selectedProduct" id="pickPink" value="pink" checked />
+                <div class="product-pick-row" role="radiogroup" aria-label="اختر المنتج داخل الطلب">
+                  <button type="button" class="product-pick is-active" id="pickPink" data-product="pink">
+                    <span class="product-pick-dot" aria-hidden="true"></span>
                     <span>الوردية</span>
-                  </label>
-                  <label class="product-pick" for="pickGold">
-                    <input type="radio" name="selectedProduct" id="pickGold" value="gold" />
+                  </button>
+                  <button type="button" class="product-pick" id="pickGold" data-product="gold">
+                    <span class="product-pick-dot" aria-hidden="true"></span>
                     <span>الذهبية</span>
-                  </label>
+                  </button>
                 </div>
                 <p class="selected-product-name" id="selectedProductName">Centella Poremizing (4 منتجات)</p>
               </div>

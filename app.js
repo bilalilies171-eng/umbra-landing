@@ -290,8 +290,10 @@ function applyProduct(key) {
 
   const pickPink = document.getElementById("pickPink");
   const pickGold = document.getElementById("pickGold");
-  pickPink.checked = key === "pink";
-  pickGold.checked = key === "gold";
+  if (pickPink && pickGold) {
+    pickPink.classList.toggle("is-active", key === "pink");
+    pickGold.classList.toggle("is-active", key === "gold");
+  }
 
   renderThumbs(product.gallery);
   renderRoutine(product);
@@ -457,23 +459,28 @@ function init() {
   document.getElementById("switchPink").addEventListener("click", () => applyProduct("pink"));
   document.getElementById("switchGold").addEventListener("click", () => applyProduct("gold"));
 
-  document.querySelectorAll('input[name="selectedProduct"]').forEach((radio) => {
-    radio.addEventListener("change", (e) => {
-      const y = window.scrollY || window.pageYOffset || 0;
-      applyProduct(e.target.value);
-      const restore = () => {
-        window.scrollTo(0, y);
-      };
+  const pickPink = document.getElementById("pickPink");
+  const pickGold = document.getElementById("pickGold");
+  const onPick = (key) => {
+    const y = window.scrollY || window.pageYOffset || 0;
+    applyProduct(key);
+    const restore = () => window.scrollTo(0, y);
+    restore();
+    requestAnimationFrame(() => {
       restore();
-      requestAnimationFrame(() => {
-        restore();
-        requestAnimationFrame(restore);
-      });
-      if (document.activeElement && typeof document.activeElement.blur === "function") {
-        document.activeElement.blur();
-      }
+      setTimeout(restore, 0);
+      requestAnimationFrame(restore);
     });
-  });
+    if (document.activeElement && typeof document.activeElement.blur === "function") {
+      try { document.activeElement.blur(); } catch (_) {}
+    }
+  };
+  if (pickPink) {
+    pickPink.addEventListener("click", () => onPick("pink"));
+  }
+  if (pickGold) {
+    pickGold.addEventListener("click", () => onPick("gold"));
+  }
 
   document.getElementById("qtyMinus").addEventListener("click", () => {
     const qtyInput = document.getElementById("qty");
