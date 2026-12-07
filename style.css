@@ -66,15 +66,15 @@ body[data-mode="dark"] .switch-btn.active .switch-dot {
 }
 
 body[data-mode="dark"][data-theme="pink"] {
-  --accent: #e9c77a;
-  --accent-soft: rgba(233, 199, 122, 0.2);
-  --accent-ink: #fff7df;
+  --accent: #f0b8bf;
+  --accent-soft: rgba(240, 184, 191, 0.16);
+  --accent-ink: #f7f3ee;
 }
 
 body[data-mode="dark"][data-theme="gold"] {
-  --accent: #f0b8bf;
-  --accent-soft: rgba(240, 184, 191, 0.2);
-  --accent-ink: #fff0f2;
+  --accent: #e9c77a;
+  --accent-soft: rgba(233, 199, 122, 0.16);
+  --accent-ink: #f7f3ee;
 }
 
 *,
