@@ -69,7 +69,7 @@ const PRODUCTS = {
     heroName: "Centella Poremizing",
     heroDesc:
       "للمسام الواسعة والبشرة المختلطة والدهنية. تساعد على شدّ مظهر المسام، توازن الدهون، وتعطي مظهراً ناعماً للبشرة.",
-    heroBadge: "4 منتجات",
+    heroBadge: "ترافل كيت • 4 منتجات",
     price: 3000,
     gallery: ["images/pink-kit.jpg", "images/pink-1.jpg", "images/pink-2.jpg", "images/pink-3.jpg", "images/pink-4.jpg"],
     routineTitle: "محتويات المجموعة الوردية",
@@ -109,7 +109,7 @@ const PRODUCTS = {
     heroName: "Centella Tone Brightening",
     heroDesc:
       "للبشرة الباهتة والمتعبة التي فيها بقع وتصبغات. تساعد على توحيد لون البشرة، تقليل التصبغات، وإعطاء إشراقة (Glow).",
-    heroBadge: "5 منتجات",
+    heroBadge: "ترافل كيت • 5 منتجات",
     price: 3000,
     gallery: ["images/gold-kit.jpg", "images/gold-1.jpg", "images/gold-2.jpg", "images/gold-3.jpg", "images/gold-4.jpg", "images/gold-5.jpg"],
     routineTitle: "محتويات المجموعة الذهبية",
