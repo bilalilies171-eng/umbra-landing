@@ -453,7 +453,13 @@ function init() {
   document.getElementById("switchGold").addEventListener("click", () => applyProduct("gold"));
 
   document.querySelectorAll('input[name="selectedProduct"]').forEach((radio) => {
-    radio.addEventListener("change", (e) => applyProduct(e.target.value));
+    radio.addEventListener("change", (e) => {
+      const y = window.scrollY;
+      applyProduct(e.target.value);
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: y, left: 0, behavior: "auto" });
+      });
+    });
   });
 
   document.getElementById("qtyMinus").addEventListener("click", () => {
