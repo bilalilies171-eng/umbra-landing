@@ -582,7 +582,12 @@ body[data-mode="dark"] .eyebrow {
 
 body[data-mode="dark"] .switch-btn {
   color: #f7f3ee;
-  border-color: rgba(247, 243, 238, 0.25);
+  border-color: rgba(247, 243, 238, 0.35);
+}
+
+body[data-mode="dark"] .switch-btn .switch-dot {
+  background: #f7f3ee;
+  box-shadow: 0 0 0 2px rgba(247, 243, 238, 0.25);
 }
 
 body[data-mode="dark"] .switch-btn.active {
@@ -591,12 +596,22 @@ body[data-mode="dark"] .switch-btn.active {
   border-color: #f7f3ee;
 }
 
+body[data-mode="dark"] .switch-btn.active .switch-dot {
+  background: #3e0a13;
+  box-shadow: 0 0 0 2px rgba(62, 10, 19, 0.2);
+}
+
 body[data-mode="dark"] .product-pick {
   color: #f7f3ee;
+  border-color: rgba(247, 243, 238, 0.35);
 }
 
 body[data-mode="dark"] .product-pick span {
   color: inherit;
+}
+
+body[data-mode="dark"] .product-pick input {
+  accent-color: #f7f3ee;
 }
 
 body[data-mode="dark"] .selected-product-name {
