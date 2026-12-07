@@ -461,8 +461,9 @@ function init() {
 
   const pickPink = document.getElementById("pickPink");
   const pickGold = document.getElementById("pickGold");
-  const onPick = (key) => {
-    const y = window.scrollY || window.pageYOffset || 0;
+  const onPick = (key, ev) => {
+    if (ev && typeof ev.preventDefault === "function") ev.preventDefault();
+    const y = (typeof window.__umbraPickScrollY === "number" ? window.__umbraPickScrollY : (window.scrollY || window.pageYOffset || 0));
     applyProduct(key);
     const restore = () => window.scrollTo(0, y);
     restore();
@@ -471,15 +472,24 @@ function init() {
       setTimeout(restore, 0);
       requestAnimationFrame(restore);
     });
+    window.__umbraPickScrollY = undefined;
     if (document.activeElement && typeof document.activeElement.blur === "function") {
       try { document.activeElement.blur(); } catch (_) {}
     }
   };
   if (pickPink) {
-    pickPink.addEventListener("click", () => onPick("pink"));
+    pickPink.addEventListener("click", (e) => onPick("pink", e));
+    pickPink.addEventListener("touchstart", () => {
+      const y = window.scrollY || window.pageYOffset || 0;
+      window.__umbraPickScrollY = y;
+    }, { passive: true });
   }
   if (pickGold) {
-    pickGold.addEventListener("click", () => onPick("gold"));
+    pickGold.addEventListener("click", (e) => onPick("gold", e));
+    pickGold.addEventListener("touchstart", () => {
+      const y = window.scrollY || window.pageYOffset || 0;
+      window.__umbraPickScrollY = y;
+    }, { passive: true });
   }
 
   document.getElementById("qtyMinus").addEventListener("click", () => {
