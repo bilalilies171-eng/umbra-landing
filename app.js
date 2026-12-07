@@ -474,11 +474,13 @@ function init() {
     if (ev && typeof ev.stopPropagation === "function") ev.stopPropagation();
     const y = window.scrollY || window.pageYOffset || 0;
     const body = document.body;
+    const html = document.documentElement;
     body.style.position = "fixed";
     body.style.top = `-${y}px`;
     body.style.left = "0";
     body.style.right = "0";
     body.style.width = "100%";
+    html.style.overflow = "hidden";
     applyProduct(key);
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
@@ -487,6 +489,7 @@ function init() {
         body.style.left = "";
         body.style.right = "";
         body.style.width = "";
+        html.style.overflow = "";
         window.scrollTo(0, y);
         window.__umbraPickScrollY = undefined;
       });
