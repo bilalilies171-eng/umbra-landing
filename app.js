@@ -255,9 +255,10 @@ function renderRoutine(product) {
   });
 }
 
-function applyProduct(key) {
+function applyProduct(key, preserveScroll = false) {
   const product = PRODUCTS[key];
   if (!product) return;
+  const y = preserveScroll ? (window.scrollY || window.pageYOffset || 0) : null;
   currentProductKey = key;
 
   document.body.setAttribute("data-theme", key);
@@ -272,6 +273,13 @@ function applyProduct(key) {
   heroImg.onerror = () => {
     heroImg.src = "https://placehold.co/600x800/F7F3EE/5C111E?text=UMBRA+Kit";
   };
+
+  if (preserveScroll && y !== null) {
+    requestAnimationFrame(() => {
+      window.scrollTo(0, y);
+      requestAnimationFrame(() => window.scrollTo(0, y));
+    });
+  }
 
   const benefitsWrap = document.getElementById("heroBenefits");
   benefitsWrap.innerHTML = product.benefits
@@ -456,8 +464,8 @@ function init() {
     });
   }
 
-  document.getElementById("switchPink").addEventListener("click", () => applyProduct("pink"));
-  document.getElementById("switchGold").addEventListener("click", () => applyProduct("gold"));
+  document.getElementById("switchPink").addEventListener("click", () => applyProduct("pink", true));
+  document.getElementById("switchGold").addEventListener("click", () => applyProduct("gold", true));
 
   const pickPink = document.getElementById("pickPink");
   const pickGold = document.getElementById("pickGold");
