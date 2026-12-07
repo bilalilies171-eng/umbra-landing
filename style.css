@@ -581,12 +581,26 @@ body[data-mode="dark"] .eyebrow {
 }
 
 body[data-mode="dark"] .switch-btn {
-  color: var(--text-main);
+  color: #f7f3ee;
+  border-color: rgba(247, 243, 238, 0.25);
 }
 
 body[data-mode="dark"] .switch-btn.active {
   color: #3e0a13;
   background: #f7f3ee;
+  border-color: #f7f3ee;
+}
+
+body[data-mode="dark"] .product-pick {
+  color: #f7f3ee;
+}
+
+body[data-mode="dark"] .product-pick span {
+  color: inherit;
+}
+
+body[data-mode="dark"] .selected-product-name {
+  color: #e6ddd3;
 }
 
 body[data-mode="dark"] .switch-btn .switch-dot {
